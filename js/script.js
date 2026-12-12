@@ -44,16 +44,18 @@ function updateThemeIcon(theme) {
 const mobileToggle = document.getElementById('mobileToggle');
 const navLinks = document.getElementById('navLinks');
 
-mobileToggle.addEventListener('click', () => {
-    mobileToggle.classList.toggle('active');
-    navLinks.classList.toggle('active');
+mobileToggle?.addEventListener('click', () => {
+    const isActive = mobileToggle.classList.toggle('active');
+    navLinks?.classList.toggle('active');
+    mobileToggle.setAttribute('aria-expanded', String(isActive));
 });
 
 // Close mobile menu when clicking on a link
 document.querySelectorAll('.nav-link').forEach(link => {
     link.addEventListener('click', () => {
-        mobileToggle.classList.remove('active');
-        navLinks.classList.remove('active');
+        mobileToggle?.classList.remove('active');
+        navLinks?.classList.remove('active');
+        mobileToggle?.setAttribute('aria-expanded', 'false');
     });
 });
 
@@ -78,7 +80,7 @@ const navItems = document.querySelectorAll('.nav-link');
 const navSectionIds = [...navItems].map(a => a.getAttribute('href').slice(1));
 const trackedSections = navSectionIds.map(id => document.getElementById(id)).filter(Boolean);
 
-// Use IntersectionObserver for reliable active detection with scroll-snap
+// Use IntersectionObserver for reliable active detection
 const navObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -89,7 +91,7 @@ const navObserver = new IntersectionObserver((entries) => {
         }
     });
 }, {
-    rootMargin: '-50% 0px -50% 0px'  // trigger when section crosses center of viewport
+    rootMargin: '-20% 0px -60% 0px'
 });
 
 trackedSections.forEach(section => navObserver.observe(section));
@@ -215,14 +217,14 @@ function initEmojiRain() {
 // ===== Counter Animation =====
 const counters = document.querySelectorAll('.stat-number');
 const observerOptions = {
-    threshold: 0.5,
-    rootMargin: '0px'
+    threshold: 0.1,
+    rootMargin: '0px 0px 60px 0px'
 };
 
 const counterObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
-            const target = parseInt(entry.target.getAttribute('data-target'));
+            const target = parseInt(entry.target.getAttribute('data-target'), 10);
             animateCounter(entry.target, target);
             counterObserver.unobserve(entry.target);
         }
@@ -235,7 +237,7 @@ counters.forEach(counter => {
 
 function animateCounter(element, target) {
     let current = 0;
-    const increment = target / 50;
+    const increment = target / 40;
     const timer = setInterval(() => {
         current += increment;
         if (current >= target) {
@@ -244,48 +246,57 @@ function animateCounter(element, target) {
         } else {
             element.textContent = Math.floor(current);
         }
-    }, 30);
+    }, 25);
 }
 
-// ===== Scroll Animations (AOS alternative) =====
-const animateElements = document.querySelectorAll('[data-aos]');
+// ===== Scroll Animations (Robust, Silky-Smooth AOS) =====
+function initScrollAnimations() {
+    const animateElements = document.querySelectorAll('[data-aos]');
+    if (!animateElements.length) return;
 
-const animateObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            // Apply straight to element styles so it transitions in
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'scale(1)';
-            
-            // Clean up the transition property after animation completes
-            // so it doesn't fight hovering/VanillaTilt later
-            const delay = parseInt(entry.target.getAttribute('data-aos-delay') || '0');
-            setTimeout(() => {
-                entry.target.style.transition = '';
-                entry.target.style.transform = '';
-            }, 600 + delay); // matches transition duration + delay
-            
-            animateObserver.unobserve(entry.target);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        animateElements.forEach(el => el.classList.add('aos-animate', 'aos-settled'));
+        return;
+    }
+
+    const animateObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const el = entry.target;
+                el.classList.add('aos-animate');
+
+                const delay = parseInt(el.getAttribute('data-aos-delay') || '0', 10);
+                setTimeout(() => {
+                    el.classList.add('aos-settled');
+                }, 750 + delay);
+
+                animateObserver.unobserve(el);
+            }
+        });
+    }, {
+        threshold: 0.02,
+        rootMargin: '0px 0px 40px 0px'
+    });
+
+    animateElements.forEach(el => {
+        const delay = el.getAttribute('data-aos-delay');
+        if (delay) {
+            el.style.transitionDelay = `${delay}ms`;
+        }
+
+        // Check if already in viewport right now on load (e.g. Hero section)
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
+            el.classList.add('aos-animate');
+            const d = parseInt(delay || '0', 10);
+            setTimeout(() => el.classList.add('aos-settled'), 750 + d);
+        } else {
+            animateObserver.observe(el);
         }
     });
-}, {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-});
+}
 
-animateElements.forEach(el => {
-    el.style.opacity = '0';
-    el.style.transform = 'scale(0.985)';
-    el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
-    
-    // Handle data-aos-delay if specified
-    const delay = el.getAttribute('data-aos-delay');
-    if (delay) {
-        el.style.transitionDelay = `${delay}ms`;
-    }
-    
-    animateObserver.observe(el);
-});
+initScrollAnimations();
 
 // ===== Clickable News Cards =====
 const clickableNewsCards = document.querySelectorAll('.clickable-news-card');
@@ -316,6 +327,41 @@ clickableNewsCards.forEach(card => {
 });
 
 // ===== Contact Form =====
+// ===== Email Scraper Protection =====
+const EMAIL_CHAR_CODES = [111, 115, 97, 121, 109, 64, 111, 115, 97, 121, 109, 46, 99, 111, 109];
+
+function getEmailAddress() {
+    return String.fromCharCode(...EMAIL_CHAR_CODES);
+}
+
+(function initProtectedEmailLinks() {
+    const email = getEmailAddress();
+    const mailtoHref = `mailto:${email}`;
+
+    document.querySelectorAll('[data-email-link]').forEach((link) => {
+        if (link.hasAttribute('data-email-text')) {
+            link.textContent = email;
+        }
+
+        const revealHref = () => {
+            if (link.getAttribute('href') !== mailtoHref) {
+                link.setAttribute('href', mailtoHref);
+            }
+        };
+
+        link.addEventListener('pointerenter', revealHref, { once: true });
+        link.addEventListener('focus', revealHref, { once: true });
+        link.addEventListener('touchstart', revealHref, { once: true, passive: true });
+        link.addEventListener('click', (event) => {
+            if (link.getAttribute('href') !== mailtoHref) {
+                event.preventDefault();
+                revealHref();
+                window.location.href = mailtoHref;
+            }
+        });
+    });
+})();
+
 const contactForm = document.getElementById('contactForm');
 const MIN_FORM_FILL_TIME_MS = 3500;
 const FORM_SUBMIT_COOLDOWN_MS = 45000;
@@ -445,7 +491,7 @@ contactForm?.addEventListener('submit', async (e) => {
         
     } catch (error) {
         console.error('Error submitting form:', error);
-        showToast('Something went wrong. Please email osaym@osaym.com directly.', 'error');
+        showToast(`Something went wrong. Please email ${getEmailAddress()} directly.`, 'error');
     } finally {
         // Restore button
         submitBtn.innerHTML = originalBtnText;
@@ -456,7 +502,12 @@ contactForm?.addEventListener('submit', async (e) => {
 // ===== Smooth Scroll =====
 document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener('click', (event) => {
-        const target = document.querySelector(anchor.getAttribute('href'));
+        const href = anchor.getAttribute('href');
+        if (!href || href === '#' || href.length < 2) {
+            return;
+        }
+
+        const target = document.querySelector(href);
         if (!target) {
             return;
         }
@@ -464,29 +515,6 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
         event.preventDefault();
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
-});
-
-// ===== Parallax Effect for Hero Section =====
-const parallaxElements = document.querySelectorAll('.floating-card');
-let parallaxTicking = false;
-
-function updateParallax() {
-    const scrolled = window.pageYOffset;
-
-    parallaxElements.forEach((el, index) => {
-        const speed = 0.1 + (index * 0.05);
-        const offset = Math.min(scrolled * speed, 120);
-        el.style.transform = `translate3d(0, ${offset}px, 0)`;
-    });
-
-    parallaxTicking = false;
-}
-
-window.addEventListener('scroll', () => {
-    if (!parallaxTicking) {
-        window.requestAnimationFrame(updateParallax);
-        parallaxTicking = true;
-    }
 });
 
 // ===== Auto Update Footer Year =====
@@ -563,7 +591,10 @@ function showLogoSecret() {
     }, 5000);
 }
 
-logoLink?.addEventListener('click', () => {
+logoLink?.addEventListener('click', (event) => {
+    if (logoClickCount > 0) {
+        event.preventDefault();
+    }
     logoClickCount += 1;
 
     if (logoClickTimer) {
@@ -665,7 +696,7 @@ const terminalCommands = {
         new Date().toString()
     ],
     contact: () => [
-        'Email: osaym@osaym.com',
+        `Email: ${getEmailAddress()}`,
         'LinkedIn: linkedin.com/in/osaym'
     ],
     clear: () => {
@@ -713,14 +744,28 @@ fakeTerminalForm?.addEventListener('submit', (event) => {
 // ===== Console Easter Egg =====
 console.log('%c👋 Hello Developer!', 'font-size: 20px; font-weight: bold; color: #6366f1;');
 console.log('%cInterested in the code? Check out my GitHub!', 'font-size: 14px; color: #8b5cf6;');
-console.log('%cLooking to connect? Reach out at osaym@osaym.com', 'font-size: 14px; color: #06b6d4;');
+console.log(`%cLooking to connect? Reach out at ${getEmailAddress()}`, 'font-size: 14px; color: #06b6d4;');
 
 // ===== Paper Airplane Canvas Animation =====
 (function initPlaneCanvas() {
     const canvas = document.querySelector('.plane-canvas');
     if (!canvas) return;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return;
+    }
+
     const ctx = canvas.getContext('2d');
     let W, H;
+    let cachedPrimaryColor = getComputedStyle(document.documentElement).getPropertyValue('--primary-color').trim() || '#6366f1';
+
+    function updateColor() {
+        cachedPrimaryColor = getComputedStyle(document.documentElement).getPropertyValue('--primary-color').trim() || '#6366f1';
+    }
+
+    themeToggle?.addEventListener('click', () => {
+        setTimeout(updateColor, 60);
+    });
 
     function resize() {
         const rect = canvas.parentElement.getBoundingClientRect();
@@ -732,6 +777,7 @@ console.log('%cLooking to connect? Reach out at osaym@osaym.com', 'font-size: 14
         canvas.style.width = W + 'px';
         canvas.style.height = H + 'px';
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        updateColor();
     }
     resize();
     window.addEventListener('resize', resize);
@@ -785,16 +831,35 @@ console.log('%cLooking to connect? Reach out at osaym@osaym.com', 'font-size: 14
         planes.forEach(p => { p.cp = buildCP(p.pathDef); });
     });
 
-    function getPrimaryColor() {
-        return getComputedStyle(document.documentElement).getPropertyValue('--primary-color').trim() || '#6366f1';
-    }
-
     let lastTime = 0;
+    let isCanvasVisible = false;
+    let animFrameId = null;
+
+    const canvasObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            isCanvasVisible = entry.isIntersecting;
+            if (isCanvasVisible && !animFrameId) {
+                lastTime = 0;
+                animFrameId = requestAnimationFrame(drawFrame);
+            } else if (!isCanvasVisible && animFrameId) {
+                cancelAnimationFrame(animFrameId);
+                animFrameId = null;
+            }
+        });
+    }, { threshold: 0.02 });
+
+    canvasObserver.observe(canvas.parentElement || canvas);
+
     function drawFrame(now) {
+        if (!isCanvasVisible) {
+            animFrameId = null;
+            return;
+        }
+
         const dt = lastTime ? (now - lastTime) / 1000 : 0.016;
         lastTime = now;
         ctx.clearRect(0, 0, W, H);
-        const color = getPrimaryColor();
+        const color = cachedPrimaryColor;
 
         planes.forEach(plane => {
             plane.progress += plane.speed * dt;
@@ -859,48 +924,25 @@ console.log('%cLooking to connect? Reach out at osaym@osaym.com', 'font-size: 14
             ctx.restore();
         });
 
-        requestAnimationFrame(drawFrame);
+        animFrameId = requestAnimationFrame(drawFrame);
     }
-    requestAnimationFrame(drawFrame);
 })();
+
 // ===== 3D Tilt Effect =====
 document.addEventListener('DOMContentLoaded', () => {
     if (typeof VanillaTilt !== 'undefined') {
-        const tiltElements = document.querySelectorAll('.project-card, .news-card, .about-card, .contact-info, .contact-form');
-        
-        VanillaTilt.init(tiltElements, {
-            max: 4,             // Max tilt rotation (degrees)
-            speed: 400,         // Speed of the enter/exit transition
-            glare: true,        // Enables the glassy reflection
-            "max-glare": 0.12,  // Max opacity of the glare
-            scale: 1.02,        // Slightly scales up when hovered
-            gyroscope: false    // Disable so mobile users don't have it shifting wildly
-        });
+        // Only initialize on desktop / fine-pointer devices to ensure mobile touch scrolling is silky
+        if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+            const tiltElements = document.querySelectorAll('.project-card, .news-card, .about-card');
+            
+            VanillaTilt.init(tiltElements, {
+                max: 5,             // Max tilt rotation (degrees)
+                speed: 400,         // Enter/exit transition speed
+                glare: true,        // Glassy reflection
+                "max-glare": 0.12,  // Max opacity of glare
+                scale: 1.02,        // Slightly scales up when hovered
+                gyroscope: false    // Disabled for mobile stability
+            });
+        }
     }
 });
-
-// ===== Ambient Floating Effect =====
-// This seamlessly takes over when Vanilla Tilt is not active
-let tiltTime = 0;
-function ambientTilt() {
-    tiltTime += 0.015;
-    const cards = document.querySelectorAll('.project-card, .news-card, .about-card, .contact-info, .contact-form');
-    
-    cards.forEach((card, i) => {
-        // Only apply ambient movement if the user is NOT actively hovering
-        // We also check if the entrance animation has fully loaded (opacity 1)
-        if (!card.matches(':hover') && card.style.opacity === '1') {
-            // Offset each card's math slightly using its index (i) so they don't all move identically
-            const rx = Math.sin(tiltTime + i * 0.5) * 1.5; 
-            const ry = Math.cos(tiltTime + i * 0.5) * 1.5;
-            const ty = Math.sin(tiltTime * 1.5 + i) * 3;
-            
-            // Replicate the perspective lock from VanillaTilt 
-            card.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(${ty}px)`;
-        }
-    });
-    requestAnimationFrame(ambientTilt);
-}
-
-// Start ambient floating after 2 seconds to allow normal scroll-in animations to finish
-setTimeout(() => requestAnimationFrame(ambientTilt), 2000);

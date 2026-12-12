@@ -22,12 +22,18 @@
         <meta name="twitter:title" content="Osaym Omar | Technology Professional, IT Support, and Web Developer">
         <meta name="twitter:description" content="Portfolio of Osaym Omar featuring professional experience, technology projects, and contact information.">
         <meta name="twitter:image" content="https://osaym.com/images/favicon.jpg">
-    <link rel="icon" type="image/jpeg" href="images/favicon.jpg">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        })();
+    </script>
+    <link rel="icon" type="image/jpeg" href="images/favicon.jpg">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
         <script type="application/ld+json">
         {
             "@context": "https://schema.org",
@@ -42,7 +48,7 @@
         }
         </script>
 </head>
-<body class="preload">
+<body>
     <!-- Navigation -->
     <nav class="navbar" id="navbar">
         <div class="container">
@@ -63,7 +69,7 @@
                     <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
                         <i class="fas fa-moon"></i>
                     </button>
-                    <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+                    <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
                         <span></span>
                         <span></span>
                         <span></span>
@@ -105,13 +111,13 @@
                         </a>
                     </div>
                     <div class="social-links">
-                        <a href="https://linkedin.com/in/osaym" target="_blank" class="social-link" aria-label="LinkedIn">
+                        <a href="https://linkedin.com/in/osaym" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn">
                             <i class="fab fa-linkedin-in"></i>
                         </a>
-                        <a href="https://github.com/osaym" target="_blank" class="social-link" aria-label="GitHub">
+                        <a href="https://github.com/osaym" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub">
                             <i class="fab fa-github"></i>
                         </a>
-                        <a href="mailto:osaym@osaym.com" class="social-link" aria-label="Email">
+                        <a href="#contact" class="social-link" data-email-link aria-label="Email">
                             <i class="fas fa-envelope"></i>
                         </a>
                     </div>
@@ -143,7 +149,7 @@
                     <div class="about-card accent-top">
                         <h3 class="about-headline">I build things that <span class="gradient-text">just work.</span></h3>
                         <p class="about-secondary">
-                            From managing 1,000+ devices across 7 schools to shipping custom Shopify sites — I operate at the intersection of IT infrastructure and modern web development.
+                            From managing 1,000+ devices across 7 schools to shipping custom Shopify sites, I operate at the intersection of IT infrastructure and modern web development.
                         </p>
                         <div class="about-pills" aria-label="Core focus areas">
                             <span class="about-pill"><i class="fas fa-server" aria-hidden="true"></i> IT Ops</span>
@@ -159,14 +165,14 @@
                         <div class="about-card-icon"><i class="fas fa-briefcase"></i></div>
                         <h4 class="about-card-title">Current Role</h4>
                         <p>
-                            Media Technology Support Liaison at Lowell Public Schools — standardizing rollouts, managing multi-platform fleets, and keeping 7 schools running.
+                            Media Technology Support Liaison at Lowell Public Schools, standardizing rollouts, managing multi-platform fleets, and keeping 7 schools running.
                         </p>
                     </div>
                     <div class="about-card subtle">
                         <div class="about-card-icon"><i class="fas fa-bolt"></i></div>
                         <h4 class="about-card-title">How I Work</h4>
                         <p>
-                            Methodical problem-solving meets rapid execution. I diagnose root causes, build reliable solutions, and document everything — whether it's a network issue or a full-stack feature.
+                            Methodical problem-solving meets rapid execution. I diagnose root causes, build reliable solutions, and document everything, whether it's a network issue or a full-stack feature.
                         </p>
                     </div>
                 </div>
@@ -212,16 +218,16 @@
                                 <h4>Lowell Public Schools</h4>
                             </div>
                             <div class="timeline-meta">
-                                <div class="timeline-org-icon" aria-hidden="true"><img src="images/lowell_sq.png" alt="Lowell Public Schools logo" class="timeline-org-image"></div>
+                                <div class="timeline-org-icon" aria-hidden="true"><img src="images/lowell_sq.png" alt="Lowell Public Schools logo" class="timeline-org-image" loading="lazy" decoding="async"></div>
                                 <span class="timeline-date">Jun 2025 - Present</span>
                             </div>
                         </div>
                         <ul class="timeline-details">
-                            <li>Standardized Chromebook distribution processes across 7 middle and elementary schools</li>
-                            <li>Managed technology inventory including MacBooks, ClearTouch panels, and student Chromebooks</li>
-                            <li>Leveraged JAMF for effective management and deployment of Apple devices district-wide</li>
-                            <li>Provided expert technical support for Apple, Windows, and ChromeOS devices</li>
-                            <li>Collaborated with network managers on connectivity issues with WAPs and network switches</li>
+                            <li>Diagnosed Layer 1/2 network and VoIP issues across MDF/IDF closets, including PoE switch blade failures, VLAN routing for SIP-to-analog paging gateways, and Aruba WAPs/switches/IP cameras</li>
+                            <li>Leveraged JAMF for district-wide management, inventory tracking, and deployment of Apple devices (iMac, Mac Mini, MacBook, iPad, Apple TV)</li>
+                            <li>Administered Microsoft Active Directory/Azure and Google Admin tasks, including password resets and MFA support</li>
+                            <li>Standardized Chromebook distribution and 1:1-to-cart replacement workflows across 7 middle and elementary schools</li>
+                            <li>Managed multi-platform inventory (macOS, iPadOS, Windows, ChromeOS, interactive panels) and authored knowledge base articles for staff</li>
                         </ul>
                         <div class="timeline-tags">
                             <span class="tag">JAMF</span>
@@ -242,7 +248,7 @@
                                 <h4>Northern Essex Community College</h4>
                             </div>
                             <div class="timeline-meta">
-                                <div class="timeline-org-icon" aria-hidden="true"><img src="images/necc_sq.png" alt="Northern Essex Community College logo" class="timeline-org-image"></div>
+                                <div class="timeline-org-icon" aria-hidden="true"><img src="images/necc_sq.png" alt="Northern Essex Community College logo" class="timeline-org-image" loading="lazy" decoding="async"></div>
                                 <span class="timeline-date">Jun 2025</span>
                             </div>
                         </div>
@@ -272,7 +278,7 @@
                                 <h4>Vicegerent</h4>
                             </div>
                             <div class="timeline-meta">
-                                <div class="timeline-org-icon" aria-hidden="true"><img src="images/vcg_sq.png" alt="Vicegerent logo" class="timeline-org-image"></div>
+                                <div class="timeline-org-icon" aria-hidden="true"><img src="images/vcg_sq.png" alt="Vicegerent logo" class="timeline-org-image" loading="lazy" decoding="async"></div>
                                 <span class="timeline-date">Jan 2025 - Present</span>
                             </div>
                         </div>
@@ -302,7 +308,7 @@
                                 <h4>Lowell Public Schools</h4>
                             </div>
                             <div class="timeline-meta">
-                                <div class="timeline-org-icon" aria-hidden="true"><img src="images/lowell_sq.png" alt="Lowell Public Schools logo" class="timeline-org-image"></div>
+                                <div class="timeline-org-icon" aria-hidden="true"><img src="images/lowell_sq.png" alt="Lowell Public Schools logo" class="timeline-org-image" loading="lazy" decoding="async"></div>
                                 <span class="timeline-date">Mar 2024 - Jun 2025</span>
                             </div>
                         </div>
@@ -332,7 +338,7 @@
                                 <h4>Haverhill Public Schools</h4>
                             </div>
                             <div class="timeline-meta">
-                                <div class="timeline-org-icon" aria-hidden="true"><img src="images/haverhill_sq.png" alt="Haverhill Public Schools logo" class="timeline-org-image"></div>
+                                <div class="timeline-org-icon" aria-hidden="true"><img src="images/haverhill_sq.png" alt="Haverhill Public Schools logo" class="timeline-org-image" loading="lazy" decoding="async"></div>
                                 <span class="timeline-date">Jul 2023 - Jan 2024</span>
                             </div>
                         </div>
@@ -360,7 +366,7 @@
                                 <h4>Haverhill High School</h4>
                             </div>
                             <div class="timeline-meta">
-                                <div class="timeline-org-icon" aria-hidden="true"><img src="images/haverhill_sq.png" alt="Haverhill High School logo" class="timeline-org-image"></div>
+                                <div class="timeline-org-icon" aria-hidden="true"><img src="images/haverhill_sq.png" alt="Haverhill High School logo" class="timeline-org-image" loading="lazy" decoding="async"></div>
                                 <span class="timeline-date">Jun 2023</span>
                             </div>
                         </div>
@@ -389,7 +395,7 @@
                                 <h4>Haverhill Public Schools</h4>
                             </div>
                             <div class="timeline-meta">
-                                <div class="timeline-org-icon" aria-hidden="true"><img src="images/haverhill_sq.png" alt="Haverhill Public Schools logo" class="timeline-org-image"></div>
+                                <div class="timeline-org-icon" aria-hidden="true"><img src="images/haverhill_sq.png" alt="Haverhill Public Schools logo" class="timeline-org-image" loading="lazy" decoding="async"></div>
                                 <span class="timeline-date">Jun 2022 - Jul 2023</span>
                             </div>
                         </div>
@@ -421,9 +427,9 @@
                 <!-- Vicegerent -->
                 <div class="project-card" data-aos="fade-up">
                     <div class="project-image">
-                        <img src="images/vicegerent.png" alt="Vicegerent Website">
+                        <img src="images/vicegerent.png" alt="Vicegerent Website" loading="lazy" decoding="async">
                         <div class="project-overlay">
-                            <a href="https://vicegerent.com" target="_blank" class="project-link">
+                            <a href="https://vicegerent.com" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="Visit Vicegerent website">
                                 <i class="fas fa-external-link-alt"></i>
                             </a>
                         </div>
@@ -437,7 +443,7 @@
                             <span class="tag">JavaScript</span>
                             <span class="tag">CSS</span>
                         </div>
-                        <a href="https://vicegerent.com" target="_blank" class="project-btn">
+                        <a href="https://vicegerent.com" target="_blank" rel="noopener noreferrer" class="project-btn">
                             Visit Site <i class="fas fa-arrow-right"></i>
                         </a>
                     </div>
@@ -446,9 +452,9 @@
                 <!-- didueat -->
                 <div class="project-card" data-aos="fade-up" data-aos-delay="100">
                     <div class="project-image">
-                        <img src="images/didueat.png" alt="didueat Meal Tracker">
+                        <img src="images/didueat.png" alt="didueat Meal Tracker" loading="lazy" decoding="async">
                         <div class="project-overlay">
-                            <a href="https://github.com/Osaym/didueat" target="_blank" class="project-link">
+                            <a href="https://github.com/Osaym/didueat" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="Visit didueat GitHub repository">
                                 <i class="fas fa-external-link-alt"></i>
                             </a>
                         </div>
@@ -462,8 +468,8 @@
                             <span class="tag">MongoDB</span>
                             <span class="tag">Express</span>
                         </div>
-                        <a href="https://github.com/Osaym/didueat" target="_blank" class="project-btn">
-                            Visit Site <i class="fas fa-arrow-right"></i>
+                        <a href="https://github.com/Osaym/didueat" target="_blank" rel="noopener noreferrer" class="project-btn">
+                            View on GitHub <i class="fab fa-github"></i>
                         </a>
                     </div>
                 </div>
@@ -471,9 +477,9 @@
                 <!-- Ikhlas Realty -->
                 <div class="project-card" data-aos="fade-up" data-aos-delay="200">
                     <div class="project-image">
-                        <img src="images/ikhlasrealty.png" alt="Ikhlas Realty Website">
+                        <img src="images/ikhlasrealty.png" alt="Ikhlas Realty Website" loading="lazy" decoding="async">
                         <div class="project-overlay">
-                            <a href="https://ikhlasrealty.com" target="_blank" class="project-link">
+                            <a href="https://ikhlasrealty.com" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="Visit Ikhlas Realty website">
                                 <i class="fas fa-external-link-alt"></i>
                             </a>
                         </div>
@@ -487,7 +493,7 @@
                             <span class="tag">JavaScript</span>
                             <span class="tag">Responsive</span>
                         </div>
-                        <a href="https://ikhlasrealty.com" target="_blank" class="project-btn">
+                        <a href="https://ikhlasrealty.com" target="_blank" rel="noopener noreferrer" class="project-btn">
                             Visit Site <i class="fas fa-arrow-right"></i>
                         </a>
                     </div>
@@ -496,9 +502,9 @@
                 <!-- SmoothIIQ -->
                 <div class="project-card" data-aos="fade-up" data-aos-delay="300">
                     <div class="project-image">
-                        <img src="images/smoothiiq.png" alt="SmoothIIQ Chrome Extension">
+                        <img src="images/smoothiiq.png" alt="SmoothIIQ Chrome Extension" loading="lazy" decoding="async">
                         <div class="project-overlay">
-                            <a href="https://chromewebstore.google.com/detail/osayms-smoothiiq/odacipeffkmakacijjkbabgaannhbpba" target="_blank" class="project-link">
+                            <a href="https://chromewebstore.google.com/detail/osayms-smoothiiq/odacipeffkmakacijjkbabgaannhbpba" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View SmoothIIQ on Chrome Web Store">
                                 <i class="fas fa-external-link-alt"></i>
                             </a>
                         </div>
@@ -512,7 +518,7 @@
                             <span class="tag">IndexedDB</span>
                             <span class="tag">IncidentIQ</span>
                         </div>
-                        <a href="https://chromewebstore.google.com/detail/osayms-smoothiiq/odacipeffkmakacijjkbabgaannhbpba" target="_blank" class="project-btn">
+                        <a href="https://chromewebstore.google.com/detail/osayms-smoothiiq/odacipeffkmakacijjkbabgaannhbpba" target="_blank" rel="noopener noreferrer" class="project-btn">
                             View Extension <i class="fas fa-arrow-right"></i>
                         </a>
                     </div>
@@ -521,9 +527,9 @@
                 <!-- TCG Services -->
                 <div class="project-card" data-aos="fade-up" data-aos-delay="400">
                     <div class="project-image">
-                        <img src="images/tcg-services.png" alt="TCG Services, LLC website preview">
+                        <img src="images/tcg-services.png" alt="TCG Services, LLC website preview" loading="lazy" decoding="async">
                         <div class="project-overlay">
-                            <a href="https://tcg-services.net" target="_blank" class="project-link">
+                            <a href="https://tcg-services.net" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="Visit TCG Services website">
                                 <i class="fas fa-external-link-alt"></i>
                             </a>
                         </div>
@@ -537,7 +543,7 @@
                             <span class="tag">Tailwind CSS</span>
                             <span class="tag">JavaScript</span>
                         </div>
-                        <a href="https://tcg-services.net" target="_blank" class="project-btn">
+                        <a href="https://tcg-services.net" target="_blank" rel="noopener noreferrer" class="project-btn">
                             Visit Site <i class="fas fa-arrow-right"></i>
                         </a>
                     </div>
@@ -556,10 +562,10 @@
                 <div class="section-line"></div>
             </div>
             <div class="news-grid">
-                <article class="news-card clickable-news-card" data-aos="fade-up" data-url="https://www.lowell.k12.ma.us/departments/technology/welcome#:~:text=District%20Technicians%3A-,Osaym%20Omar,-Mohamed%20Yousif%0AMason" role="link" tabindex="0" aria-label="Open Lowell Public Schools article">
+                <article class="news-card clickable-news-card" data-aos="fade-up" data-url="https://www.lowell.k12.ma.us/departments/technology/welcome#:~:text=District%20Technicians%3A-,Osaym%20Omar,-Mohamed%20Yousif%0AMason" aria-label="Open Lowell Public Schools article">
                     <div class="news-card-header">
                         <div class="news-card-org-icon">
-                            <img src="images/lpsd.png" alt="Lowell Public Schools">
+                            <img src="images/lpsd.png" alt="Lowell Public Schools" loading="lazy" decoding="async">
                         </div>
                         <span class="news-card-source">Lowell Public Schools</span>
                     </div>
@@ -570,24 +576,24 @@
                     </a>
                 </article>
 
-                <article class="news-card clickable-news-card" data-aos="fade-up" data-aos-delay="100" data-url="https://necc.edu/newsroom/2024/05/23/necc-celebrates-early-college-students/#:~:text=Alumni%20speaker%20NECC%20CIS%3A%20Computer%20Science%20major%20Osaym%20Omar" role="link" tabindex="0" aria-label="Open Northern Essex Community College article">
+                <article class="news-card clickable-news-card" data-aos="fade-up" data-aos-delay="100" data-url="https://necc.edu/newsroom/2024/05/23/ceremony-honors-neccs-early-college-students/" aria-label="Open Northern Essex Community College article">
                     <div class="news-card-header">
                         <div class="news-card-org-icon">
-                            <img src="images/necc.png" alt="Northern Essex Community College">
+                            <img src="images/necc.png" alt="Northern Essex Community College" loading="lazy" decoding="async">
                         </div>
                         <span class="news-card-source">Northern Essex Community College</span>
                     </div>
                     <h3 class="news-card-title">Early College Alumni Speaker</h3>
                     <p class="news-card-desc">Recognized in NECC's newsroom coverage celebrating Early College students and alumni impact.</p>
-                    <a href="https://necc.edu/newsroom/2024/05/23/necc-celebrates-early-college-students/#:~:text=Alumni%20speaker%20NECC%20CIS%3A%20Computer%20Science%20major%20Osaym%20Omar" target="_blank" rel="noopener noreferrer" class="news-link">
+                    <a href="https://necc.edu/newsroom/2024/05/23/ceremony-honors-neccs-early-college-students/" target="_blank" rel="noopener noreferrer" class="news-link">
                         Read Article <i class="fas fa-arrow-right"></i>
                     </a>
                 </article>
 
-                <article class="news-card clickable-news-card" data-aos="fade-up" data-aos-delay="200" data-url="https://insidelowell.com/lhs-students-help-with-tech-overhaul/#:~:text=make%20this%20happen.%E2%80%9D-,Osaym%20Omar,-%2C%20a%20student%20at" role="link" tabindex="0" aria-label="Open InsideLowell article">
+                <article class="news-card clickable-news-card" data-aos="fade-up" data-aos-delay="200" data-url="https://insidelowell.com/lhs-students-help-with-tech-overhaul/#:~:text=make%20this%20happen.%E2%80%9D-,Osaym%20Omar,-%2C%20a%20student%20at" aria-label="Open InsideLowell article">
                     <div class="news-card-header">
                         <div class="news-card-org-icon">
-                            <img src="images/insidelowell.png" alt="InsideLowell">
+                            <img src="images/insidelowell.png" alt="InsideLowell" loading="lazy" decoding="async">
                         </div>
                         <span class="news-card-source">InsideLowell</span>
                     </div>
@@ -598,10 +604,10 @@
                     </a>
                 </article>
 
-                <article class="news-card clickable-news-card" data-aos="fade-up" data-aos-delay="300" data-url="https://web.archive.org/web/20231029035127/https://www.haverhill-ps.org/technology/" role="link" tabindex="0" aria-label="Open Haverhill Public Schools technology department article">
+                <article class="news-card clickable-news-card" data-aos="fade-up" data-aos-delay="300" data-url="https://web.archive.org/web/20231029035127/https://www.haverhill-ps.org/technology/" aria-label="Open Haverhill Public Schools technology department article">
                     <div class="news-card-header">
                         <div class="news-card-org-icon">
-                            <img src="images/haverhill_sq.png" alt="Haverhill Public Schools">
+                            <img src="images/haverhill_sq.png" alt="Haverhill Public Schools" loading="lazy" decoding="async">
                         </div>
                         <span class="news-card-source">Haverhill Public Schools</span>
                     </div>
@@ -639,7 +645,7 @@
                             </div>
                             <div class="contact-details">
                                 <h4>Email</h4>
-                                <a href="mailto:osaym@osaym.com">osaym@osaym.com</a>
+                                <a href="#contact" data-email-link data-email-text>Email via contact form</a>
                             </div>
                         </div>
                         <div class="contact-item">
@@ -662,13 +668,13 @@
                         </div>
                     </div>
                     <div class="contact-social">
-                        <a href="https://linkedin.com/in/osaym" target="_blank" class="social-link">
+                        <a href="https://linkedin.com/in/osaym" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn">
                             <i class="fab fa-linkedin-in"></i>
                         </a>
-                        <a href="https://github.com/osaym" target="_blank" class="social-link">
+                        <a href="https://github.com/osaym" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub">
                             <i class="fab fa-github"></i>
                         </a>
-                        <a href="mailto:osaym@osaym.com" class="social-link">
+                        <a href="#contact" class="social-link" data-email-link aria-label="Email">
                             <i class="fas fa-envelope"></i>
                         </a>
                     </div>
@@ -676,20 +682,20 @@
                 <form class="contact-form" data-aos="fade-left" id="contactForm">
                     <h3>Send a Message</h3>
                     <div class="form-group">
-                        <input type="text" name="name" required placeholder=" ">
-                        <label>Your Name</label>
+                        <input type="text" id="contactName" name="name" required placeholder=" " autocomplete="name">
+                        <label for="contactName">Your Name</label>
                     </div>
                     <div class="form-group">
-                        <input type="email" name="email" required placeholder=" ">
-                        <label>Your Email</label>
+                        <input type="email" id="contactEmail" name="email" required placeholder=" " autocomplete="email">
+                        <label for="contactEmail">Your Email</label>
                     </div>
                     <div class="form-group">
-                        <input type="text" name="subject" required placeholder=" ">
-                        <label>Subject</label>
+                        <input type="text" id="contactSubject" name="subject" required placeholder=" ">
+                        <label for="contactSubject">Subject</label>
                     </div>
                     <div class="form-group">
-                        <textarea name="message" rows="5" required placeholder=" "></textarea>
-                        <label>Your Message</label>
+                        <textarea id="contactMessage" name="message" rows="5" required placeholder=" "></textarea>
+                        <label for="contactMessage">Your Message</label>
                     </div>
                     <div class="hp-field" aria-hidden="true">
                         <label for="company">Company</label>

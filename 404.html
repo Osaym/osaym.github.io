@@ -1,220 +1,396 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
+<head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, follow">
-    <title>Osaym.com - 404 Page Not Found</title>
-    <link rel="icon" type="image/jpeg" href="images/favicon.jpg">
-    <style media="screen">
-      :root {
-        --bg: #734f96;
-        --card: #cfcdd1;
-        --text: #000000;
-        --title: #8d1c10;
-        --cta: #181b6d;
-      }
+    <title>404: Page Not Found | Osaym Omar</title>
+    <meta name="description" content="The page you were looking for doesn't exist on Osaym.com.">
+    <link rel="icon" type="image/jpeg" href="/images/favicon.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        })();
+    </script>
+    <style>
+        :root {
+            --primary-color: #6366f1;
+            --secondary-color: #8b5cf6;
+            --accent-color: #06b6d4;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-tertiary: #f1f5f9;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-tertiary: #64748b;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --border-color: #e2e8f0;
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            --gradient-primary: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+        }
 
-      * {
-        box-sizing: border-box;
-      }
+        [data-theme="dark"] {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-tertiary: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-tertiary: #94a3b8;
+            --card-bg: rgba(30, 41, 59, 0.85);
+            --border-color: #334155;
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.4);
+        }
 
-      body {
-        background: var(--bg);
-        color: rgba(0, 0, 0, 0.87);
-        font-family: Roboto, Helvetica, Arial, sans-serif;
-        margin: 0;
-        padding: 2rem 1rem;
-      }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-      #message {
-        background: var(--card);
-        max-width: 720px;
-        margin: 0 auto;
-        padding: 2rem 1.5rem;
-        border-radius: 8px;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
-      }
-
-      #message h2 {
-        color: var(--title);
-        font-weight: bold;
-        font-size: 16px;
-        margin: 0 0 8px;
-      }
-
-      #message h1 {
-        font-size: 28px;
-        font-weight: 300;
-        color: rgba(0, 0, 0, 1);
-        margin: 0 0 16px;
-      }
-
-      #message p {
-        line-height: 1.45;
-        margin: 12px 0;
-        font-size: 14px;
-        color: var(--text);
-      }
-
-      .slant {
-        font-style: italic;
-      }
-
-      .actions {
-        display: grid;
-        gap: 0.75rem;
-        margin-top: 1rem;
-      }
-
-      .actions a {
-        display: block;
-        text-align: center;
-        background: var(--cta);
-        text-transform: uppercase;
-        text-decoration: none;
-        color: white;
-        padding: 14px;
-        border-radius: 4px;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
-      }
-
-      .game-wrap {
-        margin-top: 1.25rem;
-        padding: 1rem;
-        background: rgba(255, 255, 255, 0.6);
-        border-radius: 6px;
-      }
-
-      .game-header {
-        margin: 0 0 0.6rem;
-        font-size: 0.95rem;
-      }
-
-      .game-zone {
-        position: relative;
-        height: 230px;
-        border: 2px dashed rgba(0, 0, 0, 0.35);
-        border-radius: 6px;
-        overflow: hidden;
-        background: rgba(255, 255, 255, 0.35);
-      }
-
-      #runner404 {
-        position: absolute;
-        top: 1rem;
-        left: 1rem;
-        border: 0;
-        border-radius: 999px;
-        padding: 0.5rem 0.9rem;
-        background: var(--cta);
-        color: #ffffff;
-        font-weight: 700;
-        cursor: pointer;
-      }
-
-      .game-status {
-        margin-top: 0.7rem;
-        font-size: 0.9rem;
-        min-height: 1.4rem;
-      }
-
-      @media (max-width: 600px) {
         body {
-          padding: 0;
-          background: var(--card);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            position: relative;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
         }
 
-        #message {
-          border-radius: 0;
-          min-height: 100vh;
-          box-shadow: none;
-          padding-top: 1.5rem;
+        body::before {
+            content: '';
+            position: fixed;
+            top: -20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
         }
-      }
+
+        .theme-toggle-btn {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            width: 2.75rem;
+            height: 2.75rem;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .theme-toggle-btn:hover {
+            transform: scale(1.06);
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .error-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 1.25rem;
+            max-width: 640px;
+            width: 100%;
+            padding: 2.5rem 2rem;
+            box-shadow: var(--shadow-xl);
+            backdrop-filter: blur(16px);
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .badge-404 {
+            display: inline-block;
+            font-size: 4.5rem;
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -0.04em;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .error-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.02em;
+        }
+
+        .error-desc {
+            font-size: 0.98rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .easter-egg-hint {
+            font-size: 0.82rem;
+            color: var(--primary-color);
+            font-weight: 600;
+            background: color-mix(in srgb, var(--primary-color) 12%, transparent);
+            display: inline-block;
+            padding: 0.35rem 0.85rem;
+            border-radius: 999px;
+            margin-bottom: 1.25rem;
+        }
+
+        .game-zone-wrap {
+            background: var(--bg-secondary);
+            border: 1px dashed var(--border-color);
+            border-radius: 0.85rem;
+            padding: 0.75rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .game-arena {
+            position: relative;
+            height: 180px;
+            border-radius: 0.5rem;
+            background: color-mix(in srgb, var(--bg-tertiary) 60%, transparent);
+            overflow: hidden;
+        }
+
+        #runner404 {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            border: 0;
+            border-radius: 999px;
+            padding: 0.45rem 1rem;
+            background: var(--gradient-primary);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+            transition: transform 0.15s ease, background 0.2s ease;
+            user-select: none;
+        }
+
+        #runner404:hover {
+            transform: scale(1.08);
+        }
+
+        .game-status {
+            margin-top: 0.65rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            min-height: 1.3rem;
+        }
+
+        .actions {
+            display: flex;
+            gap: 0.85rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.4rem;
+            border-radius: 0.6rem;
+            font-size: 0.92rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.45);
+        }
+
+        .btn-secondary {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-tertiary);
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .error-card {
+                padding: 1.75rem 1.25rem;
+            }
+            .badge-404 {
+                font-size: 3.5rem;
+            }
+            .error-title {
+                font-size: 1.45rem;
+            }
+            .actions {
+                flex-direction: column;
+            }
+            .btn {
+                width: 100%;
+            }
+        }
     </style>
-  </head>
-  <body>
-    <div id="message">
-      <h2>ERROR 404</h2>
-      <h1>Page Not Found</h1>
-      <p>The file at this URL doesn’t exist right now. It may have moved, been removed, or never existed.</p>
-      <p class="slant"><strong>EASTER EGG:</strong> Catch the 404 button 4 times to unlock a secret message.</p>
+</head>
+<body>
+    <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle theme">
+        <i class="fas fa-moon"></i>
+    </button>
 
-      <div class="game-wrap" aria-live="polite">
-        <p class="game-header"><strong>Mini-game:</strong> click the <code>404</code> button 4 times. It hops during the chase, too.</p>
-        <div class="game-zone" id="gameZone">
-          <button id="runner404" type="button">404</button>
+    <main class="error-card">
+        <div class="badge-404">404</div>
+        <h1 class="error-title">Page Not Found</h1>
+        <p class="error-desc">
+            The page you're looking for doesn't exist or has moved. While you're here, feel free to catch the evasive 404 button below!
+        </p>
+
+        <div class="easter-egg-hint">
+            <i class="fas fa-gamepad" aria-hidden="true"></i> Easter Egg: Catch the 404 button 3 times
         </div>
-        <p class="game-status" id="gameStatus">Score: 0 / 4</p>
-      </div>
 
-      <div class="actions">
-        <a href="https://stats.uptimerobot.com/XVMgnsnRxX">view status of osaym's services?</a>
-        <a href="/index.html">return to osaym.com?</a>
-      </div>
-    </div>
+        <div class="game-zone-wrap" aria-live="polite">
+            <div class="game-arena" id="gameArena">
+                <button id="runner404" type="button">404</button>
+            </div>
+            <p class="game-status" id="gameStatus">Score: 0 / 3</p>
+        </div>
+
+        <div class="actions">
+            <a href="/" class="btn btn-primary">
+                <i class="fas fa-arrow-left"></i>
+                <span>Return Home</span>
+            </a>
+            <a href="https://status.osaym.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                <i class="fas fa-chart-line"></i>
+                <span>View Status</span>
+            </a>
+        </div>
+    </main>
 
     <script>
-      const zone = document.getElementById('gameZone');
-      const runner = document.getElementById('runner404');
-      const status = document.getElementById('gameStatus');
-      let score = 0;
-      const targetScore = 4;
-      let lastHoverHopAt = 0;
-      const hoverHopCooldownMs = 650;
-      const autoHopTimer = window.setInterval(function () {
-        if (!runner.disabled) {
-          moveRunner();
-        }
-      }, 1500);
+        // Theme management
+        const html = document.documentElement;
+        const themeBtn = document.getElementById('themeToggleBtn');
+        const icon = themeBtn?.querySelector('i');
 
-      function moveRunner() {
-        const maxX = Math.max(0, zone.clientWidth - runner.offsetWidth - 6);
-        const maxY = Math.max(0, zone.clientHeight - runner.offsetHeight - 6);
-        const randomX = Math.floor(Math.random() * (maxX + 1));
-        const randomY = Math.floor(Math.random() * (maxY + 1));
-
-        runner.style.left = randomX + 'px';
-        runner.style.top = randomY + 'px';
-      }
-
-      function updateStatus(message) {
-        status.textContent = message;
-      }
-
-      runner.addEventListener('mouseenter', function () {
-        if (runner.disabled) {
-          return;
+        function updateIcon(theme) {
+            if (!icon) return;
+            if (theme === 'dark') {
+                icon.className = 'fas fa-sun';
+            } else {
+                icon.className = 'fas fa-moon';
+            }
         }
 
-        const now = Date.now();
-        if (now - lastHoverHopAt < hoverHopCooldownMs) {
-          return;
+        const currentTheme = html.getAttribute('data-theme') || 'dark';
+        updateIcon(currentTheme);
+
+        themeBtn?.addEventListener('click', () => {
+            const current = html.getAttribute('data-theme');
+            const next = current === 'light' ? 'dark' : 'light';
+            html.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+            updateIcon(next);
+        });
+
+        // 404 Mini-game
+        const arena = document.getElementById('gameArena');
+        const runner = document.getElementById('runner404');
+        const status = document.getElementById('gameStatus');
+        let score = 0;
+        const targetScore = 3;
+        let lastHoverHopAt = 0;
+        const hoverHopCooldownMs = 600;
+
+        function moveRunner() {
+            if (!arena || !runner) return;
+            const maxX = Math.max(0, arena.clientWidth - runner.offsetWidth - 12);
+            const maxY = Math.max(0, arena.clientHeight - runner.offsetHeight - 12);
+            const randomX = Math.floor(Math.random() * (maxX + 1));
+            const randomY = Math.floor(Math.random() * (maxY + 1));
+
+            runner.style.left = randomX + 'px';
+            runner.style.top = randomY + 'px';
         }
 
-        lastHoverHopAt = now;
+        const autoHopTimer = window.setInterval(() => {
+            if (!runner?.disabled) {
+                moveRunner();
+            }
+        }, 1600);
+
+        runner?.addEventListener('mouseenter', () => {
+            if (runner.disabled) return;
+            const now = Date.now();
+            if (now - lastHoverHopAt < hoverHopCooldownMs) return;
+            lastHoverHopAt = now;
+            moveRunner();
+        });
+
+        runner?.addEventListener('click', () => {
+            score += 1;
+            if (score >= targetScore) {
+                window.clearInterval(autoHopTimer);
+                status.textContent = '🎉 Phew! Thanks for squashing that bug. Secret quest complete!';
+                runner.textContent = 'WIN';
+                runner.disabled = true;
+                runner.style.cursor = 'default';
+                runner.style.background = 'linear-gradient(135deg, #10b981 0%, #059669 100%)';
+                return;
+            }
+            status.textContent = 'Score: ' + score + ' / ' + targetScore;
+            moveRunner();
+        });
+
+        window.addEventListener('resize', moveRunner);
         moveRunner();
-      });
-
-      runner.addEventListener('click', function () {
-        score += 1;
-
-        if (score >= targetScore) {
-          window.clearInterval(autoHopTimer);
-          updateStatus('Phew! Thanks for squashing that bug. 🐛');
-          runner.textContent = 'WIN';
-          runner.disabled = true;
-          runner.style.cursor = 'default';
-          return;
-        }
-
-        updateStatus('Score: ' + score + ' / ' + targetScore);
-        moveRunner();
-      });
-
-      window.addEventListener('resize', moveRunner);
-      moveRunner();
     </script>
-  </body>
+</body>
 </html>
